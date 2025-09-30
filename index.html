@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuore Mio Food Ordering Form</title>
+    <!-- Dynalight font for Cuore Mio -->
+    <link href="https://fonts.googleapis.com/css?family=Dynalight&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            margin: 30px;
+            background-image: url('https://images4.alphacoders.com/135/1351212.png');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        h1 {
+            text-align: center;
+            font-family: 'Dynalight', cursive;
+            font-size: 60px;
+            color: #222;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: #555;
+        }
+        .since {
+            text-align: center;
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 20px;
+        }
+        .form-section {
+            margin-bottom: 20px;
+            background: rgba(255,255,255,0.85);
+            padding: 15px;
+            border-radius: 8px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        input[type="text"], input[type="tel"], textarea {
+            width: 100%;
+            padding: 5px;
+            margin-bottom: 10px;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        .food-item {
+            margin-bottom: 5px;
+        }
+        .summary {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            background-color: rgba(249,249,249,0.85);
+            border-radius: 8px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            font-family: 'Times New Roman', Times, serif;
+        }
+    </style>
+</head>
+<body>
+    <h1>Cuore Mio</h1>
+
+    <div class="form-section" id="customer-info">
+        <h2>Customer Details</h2>
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" placeholder="Enter your name">
+
+        <label for="address">Address:</label>
+        <textarea id="address" placeholder="Enter your address"></textarea>
+
+        <label for="contact">Contact Number:</label>
+        <input type="tel" id="contact" placeholder="Enter your contact number">
+    </div>
+
+    <div class="form-section" id="food-selection">
+        <h2>Select Food Items</h2>
+        <div class="food-item">
+            <input type="checkbox" id="margherita" name="food" value="Margherita Pizza">
+            <label for="margherita">Margherita Pizza - ₱500</label>
+        </div>
+        <div class="food-item">
+            <input type="checkbox" id="peachtea" name="food" value="Peach Ice Tea">
+            <label for="peachtea">Peach Ice Tea - ₱25</label>
+        </div>
+        <div class="food-item">
+            <input type="checkbox" id="bolognese" name="food" value="Bolognese">
+            <label for="bolognese">Bolognese - ₱360</label>
+        </div>
+        <div class="food-item">
+            <input type="checkbox" id="tiramisu" name="food" value="Tiramisu">
+            <label for="tiramisu">Tiramisu - ₱140</label>
+        </div>
+        <div class="food-item">
+            <input type="checkbox" id="gelato" name="food" value="Gelato">
+            <label for="gelato">Gelato - ₱140</label>
+        </div>
+        <div class="food-item">
+            <input type="checkbox" id="ravioli" name="food" value="Ravioli">
+            <label for="ravioli">Ravioli - ₱280</label>
+        </div>
+    </div>
+
+    <button id="submit-order">Submit Order</button>
+
+    <div class="summary" id="order-summary">
+        <h2>Order Summary</h2>
+        <p id="summary-text">Your order details will appear here.</p>
+    </div>
+
+    <script>
+        const foodPrices = {
+            "Margherita Pizza": 500,
+            "Peach Ice Tea": 25,
+            "Bolognese": 360,
+            "Tiramisu": 140,
+            "Gelato": 140,
+            "Ravioli": 280
+        };
+
+        document.getElementById('submit-order').addEventListener('click', function() {
+            const name = document.getElementById('name').value.trim();
+            const address = document.getElementById('address').value.trim();
+            const contact = document.getElementById('contact').value.trim();
+
+            const foodItems = [];
+            let total = 0;
+            document.querySelectorAll('input[name="food"]:checked').forEach(item => {
+                foodItems.push(item.value + ' - ₱' + foodPrices[item.value]);
+                total += foodPrices[item.value];
+            });
+
+            let summary = '';
+            if (!name || !address || !contact) {
+                summary = 'Please fill in all customer information fields.';
+            } else if (foodItems.length === 0) {
+                summary = 'Please select at least one food item.';
+            } else {
+                summary = `<strong>Name:</strong> ${name}<br>
+                           <strong>Address:</strong> ${address}<br>
+                           <strong>Contact:</strong> ${contact}<br>
+                           <strong>Ordered Items:</strong><br>
+                           ${foodItems.join('<br>')}<br>
+                           <strong>Total:</strong> ₱${total}`;
+            }
+
+            document.getElementById('summary-text').innerHTML = summary;
+        });
+    </script>
+</body>
+</html>
